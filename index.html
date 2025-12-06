@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولّد الفيديو السينمائي | Cinematic Video Generator</title>
+    <meta name="description" content="Generate stunning cinematic videos from text using AI">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle" id="languageToggle">
+        <button id="langBtn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-icon">🌐</span>
+            <span id="langText">EN</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎬</div>
+                <h1 id="appTitle">مولّد الفيديو السينمائي</h1>
+            </div>
+            <p class="subtitle" id="appSubtitle">حوّل نصك إلى فيديو سينمائي مذهل باستخدام الذكاء الاصطناعي</p>
+        </header>
+
+        <!-- API Key Section -->
+        <div class="api-section card" id="apiSection">
+            <div class="section-header">
+                <h2 id="apiTitle">⚙️ إعدادات API</h2>
+                <button class="toggle-btn" id="apiToggle" aria-label="Toggle API Settings">
+                    <span class="toggle-icon">▼</span>
+                </button>
+            </div>
+            <div class="api-content" id="apiContent">
+                <div class="input-group">
+                    <label for="apiKey" id="apiKeyLabel">مفتاح Replicate API</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="apiKey" placeholder="r8_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                            autocomplete="off">
+                        <button class="toggle-visibility" id="toggleApiKey" aria-label="Toggle API Key Visibility">
+                            <span>👁️</span>
+                        </button>
+                    </div>
+                    <small class="hint" id="apiKeyHint">احصل على مفتاحك من replicate.com/account</small>
+                </div>
+                <button class="btn btn-secondary" id="saveApiKey">
+                    <span id="saveApiText">💾 حفظ المفتاح</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Text Input Section -->
+        <div class="input-section card">
+            <h2 id="inputTitle">📝 أدخل وصف الفيديو</h2>
+            <div class="input-group">
+                <textarea id="textInput" rows="6"
+                    placeholder="صف المشهد بالتفصيل... مثلاً: غروب شمس هادئ فوق بحيرة جبلية، مع طيور تحلق في السماء وتموجات لطيفة على الماء..."
+                    maxlength="500"></textarea>
+                <div class="char-counter">
+                    <span id="charCount">0</span>
+                    <span id="charMax">/500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="settings-section card">
+            <h2 id="settingsTitle">🎨 إعدادات الفيديو</h2>
+            <div class="settings-grid">
+                <!-- Video Style -->
+                <div class="input-group">
+                    <label for="videoStyle" id="styleLabel">نمط الفيديو</label>
+                    <select id="videoStyle">
+                        <option value="realistic" data-ar="واقعي" data-en="Realistic">واقعي</option>
+                        <option value="animated" data-ar="متحرك" data-en="Animated">متحرك</option>
+                        <option value="cinematic" data-ar="سينمائي" data-en="Cinematic" selected>سينمائي</option>
+                    </select>
+                </div>
+
+                <!-- Aspect Ratio -->
+                <div class="input-group">
+                    <label for="aspectRatio" id="aspectRatioLabel">نسبة العرض</label>
+                    <select id="aspectRatio">
+                        <option value="16:9" data-ar="16:9 (عريض)" data-en="16:9 (Widescreen)" selected>16:9 (عريض)
+                        </option>
+                        <option value="9:16" data-ar="9:16 (عمودي)" data-en="9:16 (Portrait)">9:16 (عمودي)</option>
+                        <option value="1:1" data-ar="1:1 (مربع)" data-en="1:1 (Square)">1:1 (مربع)</option>
+                    </select>
+                </div>
+
+                <!-- Resolution -->
+                <div class="input-group">
+                    <label for="resolution" id="resolutionLabel">الدقة</label>
+                    <select id="resolution">
+                        <option value="720p">720p HD</option>
+                        <option value="1080p" selected>1080p Full HD</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="btn btn-primary btn-generate" id="generateBtn">
+            <span class="btn-icon">🎬</span>
+            <span id="generateText">توليد الفيديو</span>
+        </button>
+
+        <!-- Progress Section -->
+        <div class="progress-section card hidden" id="progressSection">
+            <h2 id="progressTitle">⏳ جاري التوليد...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-status" id="progressStatus">جاري الإعداد...</p>
+            <button class="btn btn-secondary btn-cancel" id="cancelBtn">
+                <span id="cancelText">❌ إلغاء</span>
+            </button>
+        </div>
+
+        <!-- Video Result Section -->
+        <div class="result-section card hidden" id="resultSection">
+            <h2 id="resultTitle">✨ الفيديو جاهز!</h2>
+            <div class="video-container">
+                <video id="resultVideo" controls></video>
+            </div>
+            <div class="result-actions">
+                <button class="btn btn-primary" id="downloadBtn">
+                    <span>📥</span>
+                    <span id="downloadText">تحميل الفيديو</span>
+                </button>
+                <button class="btn btn-secondary" id="newVideoBtn">
+                    <span>🔄</span>
+                    <span id="newVideoText">توليد فيديو جديد</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p id="footerText">مدعوم بالذكاء الاصطناعي من Replicate 🤖</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
